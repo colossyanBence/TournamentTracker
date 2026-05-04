@@ -21,7 +21,7 @@
           <input type="text" id="player-name-input" placeholder="Enter player name..." />
           <button class="btn-primary" onclick="addPlayer()">Add</button>
         </div>
-        <p class="player-count">Players added: <span id="player-count">0</span> (minimum 5 required)</p>
+        <p class="player-count">Players added: <span id="player-count">0</span> (minimum 2 required)</p>
         <ul class="player-list" id="player-list"></ul>
       </div>
       <button class="btn-primary btn-large" id="start-btn" onclick="startTournament()" disabled>
@@ -43,7 +43,7 @@
         </div>
       </div>
 
-      <div class="card queue-section">
+      <div class="card queue-section" id="queue-section">
         <h2>Queue</h2>
         <ul class="queue-list" id="queue-list"></ul>
       </div>

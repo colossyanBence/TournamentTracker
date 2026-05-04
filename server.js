@@ -12,6 +12,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const WINS_TO_RETIRE = 4;
 const STREAK_CAP = 2;
+const MIN_PLAYERS = 2;
+
+function matchSize() {
+  const active = state.players.length - state.retired.length;
+  return Math.min(4, active);
+}
 
 const state = {
   phase: 'setup',
@@ -72,7 +78,8 @@ function findPlayer(name) {
 
 function fillMatch(existing) {
   const match = [...existing];
-  while (match.length < 4 && state.queue.length > 0) {
+  const size = matchSize();
+  while (match.length < size && state.queue.length > 0) {
     const next = state.queue.shift();
     if (next.sittingOut) next.sittingOut = false;
     match.push(next);
@@ -82,11 +89,12 @@ function fillMatch(existing) {
 
 function computeFinalists() {
   const finalists = [...state.retired];
-  if (finalists.length < 4) {
+  const targetSize = Math.min(4, state.players.length);
+  if (finalists.length < targetSize) {
     const remaining = state.players
       .filter(p => !state.retired.includes(p))
       .sort((a, b) => b.wins - a.wins);
-    while (finalists.length < 4 && remaining.length > 0) {
+    while (finalists.length < targetSize && remaining.length > 0) {
       finalists.push(remaining.shift());
     }
   }
@@ -133,14 +141,15 @@ app.post('/api/remove-player', (req, res) => {
 
 app.post('/api/start-tournament', (_req, res) => {
   if (state.phase !== 'setup') return res.status(400).json({ error: 'Already started' });
-  if (state.players.length < 5) return res.status(400).json({ error: 'Need at least 5 players' });
+  if (state.players.length < MIN_PLAYERS) return res.status(400).json({ error: `Need at least ${MIN_PLAYERS} players` });
 
   for (let i = state.players.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [state.players[i], state.players[j]] = [state.players[j], state.players[i]];
   }
   state.queue = [...state.players];
-  state.currentMatch = state.queue.splice(0, 4);
+  const size = matchSize();
+  state.currentMatch = state.queue.splice(0, size);
   state.matchNumber = 1;
   state.phase = 'match';
   broadcast();
@@ -172,7 +181,8 @@ app.post('/api/select-winner', (req, res) => {
     state.retired.push(winner);
     winner.streak = 0;
 
-    if (state.retired.length >= 4) {
+    const activeAfterRetire = state.players.length - state.retired.length;
+    if (state.retired.length >= 4 || activeAfterRetire < MIN_PLAYERS) {
       state.finalists = computeFinalists();
       state.phase = 'finals';
       broadcast();
@@ -194,7 +204,8 @@ app.post('/api/select-winner', (req, res) => {
 
   state.matchNumber++;
 
-  if (state.currentMatch.length < 4 && state.retired.length < 4) {
+  const active = state.players.length - state.retired.length;
+  if (active < MIN_PLAYERS) {
     state.finalists = computeFinalists();
     state.phase = 'finals';
   }

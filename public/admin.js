@@ -44,7 +44,7 @@ function renderSetup(s) {
     `<li>${p.name}<button class="remove-btn" onclick="removePlayer('${p.name.replace(/'/g, "\\'")}')">&times;</button></li>`
   ).join('');
   document.getElementById('player-count').textContent = s.players.length;
-  document.getElementById('start-btn').disabled = s.players.length < 5;
+  document.getElementById('start-btn').disabled = s.players.length < 2;
 }
 
 async function addPlayer() {
@@ -91,10 +91,16 @@ function renderMatch(s) {
     </div>
   `).join('');
 
-  const queueList = document.getElementById('queue-list');
-  queueList.innerHTML = s.queue.length > 0
-    ? s.queue.map(p => `<li>${p.name} (${p.wins}W)</li>`).join('')
-    : '<li style="color:#484f58;">Empty</li>';
+  const queueCard = document.getElementById('queue-section');
+  if (s.players.length < 5) {
+    queueCard.style.display = 'none';
+  } else {
+    queueCard.style.display = '';
+    const queueList = document.getElementById('queue-list');
+    queueList.innerHTML = s.queue.length > 0
+      ? s.queue.map(p => `<li>${p.name} (${p.wins}W)</li>`).join('')
+      : '<li style="color:#484f58;">Empty</li>';
+  }
 
   renderRetired(s);
   renderScoreboard(s);

@@ -46,10 +46,16 @@ function renderMatch(s) {
     </div>
   `).join('');
 
-  const queueList = document.getElementById('queue-list');
-  queueList.innerHTML = s.queue.length > 0
-    ? s.queue.map(p => `<li>${p.name} (${p.wins}W)</li>`).join('')
-    : '<li style="color:#484f58;">Empty</li>';
+  const queueCard = document.getElementById('queue-section');
+  if (s.players.length < 5) {
+    queueCard.style.display = 'none';
+  } else {
+    queueCard.style.display = '';
+    const queueList = document.getElementById('queue-list');
+    queueList.innerHTML = s.queue.length > 0
+      ? s.queue.map(p => `<li>${p.name} (${p.wins}W)</li>`).join('')
+      : '<li style="color:#484f58;">Empty</li>';
+  }
 
   const section = document.getElementById('retired-section');
   const list = document.getElementById('retired-list');
