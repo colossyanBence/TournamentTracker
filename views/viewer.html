@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xbox Tournament Tracker - Live</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Xbox Tournament Tracker</h1>
+      <p>Live Scoreboard &mdash; Winner Stays + 4-Win Retirement</p>
+    </header>
+
+    <!-- WAITING SCREEN -->
+    <div id="waiting-screen" class="screen active">
+      <div class="card" style="text-align:center;">
+        <h2>Waiting for tournament to start...</h2>
+        <p style="color:#7d8590; margin-top:8px;">The admin is setting up the players.</p>
+        <div id="waiting-players" style="margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- MATCH SCREEN -->
+    <div id="match-screen" class="screen">
+      <div class="card">
+        <p class="match-number">Match #<span id="match-number">1</span></p>
+        <h2>Current Match</h2>
+        <div id="sitting-out-notice"></div>
+        <div class="match-arena" id="match-arena"></div>
+      </div>
+
+      <div class="card queue-section">
+        <h2>Queue</h2>
+        <ul class="queue-list" id="queue-list"></ul>
+      </div>
+
+      <div class="card retired-section" id="retired-section" style="display:none;">
+        <h2>Finalists (Retired with 4 Wins)</h2>
+        <ul class="retired-list" id="retired-list"></ul>
+      </div>
+
+      <div class="card scoreboard">
+        <h2>Scoreboard</h2>
+        <table>
+          <thead>
+            <tr><th>Player</th><th>Wins</th><th>Matches</th></tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Match History</h2>
+        <div class="history-log" id="history-log"></div>
+      </div>
+    </div>
+
+    <!-- FINALS SCREEN -->
+    <div id="finals-screen" class="screen">
+      <div class="card">
+        <h2 style="color: #ffd700; text-align: center; font-size: 1.4rem;">The Final Match</h2>
+        <p style="text-align:center; color:#8b949e; margin-bottom:20px;">Who will be crowned champion?</p>
+        <div class="finals-players" id="finals-players"></div>
+      </div>
+    </div>
+
+    <!-- CHAMPION SCREEN -->
+    <div id="champion-screen" class="screen">
+      <div class="card champion-screen">
+        <div class="trophy">&#127942;</div>
+        <h2 id="champion-name"></h2>
+        <p>Tournament Champion!</p>
+      </div>
+      <div class="card scoreboard">
+        <h2>Final Standings</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Wins</th><th>Matches</th></tr>
+          </thead>
+          <tbody id="final-scoreboard-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/viewer.js"></script>
+</body>
+</html>

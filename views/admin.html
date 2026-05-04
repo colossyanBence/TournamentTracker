@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Xbox Tournament Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Xbox Tournament Tracker</h1>
+      <p>Admin Panel &mdash; Winner Stays + 4-Win Retirement</p>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <div id="setup-screen" class="screen active">
+      <div class="card">
+        <h2>Add Players</h2>
+        <div class="input-row">
+          <input type="text" id="player-name-input" placeholder="Enter player name..." />
+          <button class="btn-primary" onclick="addPlayer()">Add</button>
+        </div>
+        <p class="player-count">Players added: <span id="player-count">0</span> (minimum 5 required)</p>
+        <ul class="player-list" id="player-list"></ul>
+      </div>
+      <button class="btn-primary btn-large" id="start-btn" onclick="startTournament()" disabled>
+        Start Tournament
+      </button>
+    </div>
+
+    <!-- MATCH SCREEN -->
+    <div id="match-screen" class="screen">
+      <div class="card">
+        <p class="match-number">Match #<span id="match-number">1</span></p>
+        <h2>Select the Winner</h2>
+        <div id="sitting-out-notice"></div>
+        <div class="match-arena" id="match-arena"></div>
+        <div class="actions-row">
+          <button class="btn-primary" id="confirm-winner-btn" onclick="confirmWinner()" disabled>
+            Confirm Winner &amp; Next Match
+          </button>
+        </div>
+      </div>
+
+      <div class="card queue-section">
+        <h2>Queue</h2>
+        <ul class="queue-list" id="queue-list"></ul>
+      </div>
+
+      <div class="card retired-section" id="retired-section" style="display:none;">
+        <h2>Finalists (Retired with 4 Wins)</h2>
+        <ul class="retired-list" id="retired-list"></ul>
+      </div>
+
+      <div class="card scoreboard">
+        <h2>Scoreboard</h2>
+        <table>
+          <thead>
+            <tr><th>Player</th><th>Wins</th><th>Matches</th></tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Match History</h2>
+        <div class="history-log" id="history-log"></div>
+      </div>
+
+      <button class="btn-danger btn-large" onclick="resetTournament()" style="margin-top:8px;">
+        Reset Tournament
+      </button>
+    </div>
+
+    <!-- FINALS SCREEN -->
+    <div id="finals-screen" class="screen">
+      <div class="card">
+        <h2 style="color: #ffd700; text-align: center; font-size: 1.4rem;">The Final Match</h2>
+        <p style="text-align:center; color:#8b949e; margin-bottom:20px;">Select the tournament champion!</p>
+        <div class="finals-players" id="finals-players"></div>
+        <button class="btn-gold btn-large" id="crown-btn" onclick="crownChampion()" disabled>
+          Crown Champion
+        </button>
+      </div>
+      <button class="btn-danger btn-large" onclick="resetTournament()" style="margin-top:8px;">
+        Reset Tournament
+      </button>
+    </div>
+
+    <!-- CHAMPION SCREEN -->
+    <div id="champion-screen" class="screen">
+      <div class="card champion-screen">
+        <div class="trophy">&#127942;</div>
+        <h2 id="champion-name"></h2>
+        <p>Tournament Champion!</p>
+      </div>
+      <div class="card scoreboard">
+        <h2>Final Standings</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Wins</th><th>Matches</th></tr>
+          </thead>
+          <tbody id="final-scoreboard-body"></tbody>
+        </table>
+      </div>
+      <button class="btn-secondary btn-large" onclick="resetTournament()">New Tournament</button>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
